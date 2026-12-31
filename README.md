@@ -40,6 +40,7 @@ Open http://localhost:3000.
 - `src/components/way.tsx`, `example.ts`: the Direct, Transfer and Bridge scene (an invented person)
 - `src/components/keepsake.tsx`, `glass.tsx`: the leaving box and the frosted report on For companies
 - `src/components/vows.tsx`: the four promises, each with something to try
+- `src/components/name.tsx`, `sand.tsx`: how the name came about, and the sand garden on About
 - `public/brand/`: logo files
 
 ## Colours

@@ -20,21 +20,21 @@ export default function Promises() {
         You are trusting us with your working life. This is what we give back.
       </PageHero>
       <Vows />
-      <Curve from="var(--blue)" to="#fff" />
+      <Curve from="var(--blue-deep)" to="#fff" />
       <section className="compare">
         <div className="wrap">
           <h2 data-reveal="up">We looked at how others do this. Then we chose differently.</h2>
+        </div>
           <table>
             <thead>
               <tr><th scope="col">Many job sites and hiring tools</th><th scope="col">Calybridge</th></tr>
             </thead>
             <tbody>
               {COMPARE.map((c, i) => (
-                <tr key={c.ours} data-reveal="swap" style={{ "--i": i } as React.CSSProperties}><td>{c.most}</td><td>{c.ours}</td></tr>
+                <tr key={c.ours} data-reveal="flip" style={{ "--i": i } as React.CSSProperties}><td>{c.most}</td><td><span>{c.ours}</span></td></tr>
               ))}
             </tbody>
           </table>
-        </div>
       </section>
       <Closing title="Questions about how we work? Ask us." />
     </>
