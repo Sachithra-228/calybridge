@@ -1,5 +1,5 @@
 export const EMAIL = "admin@sandbox.lk";
-export const mail = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+export const mail = (subject: string, body: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export const PAGES = [
   { href: "/how-it-works", label: "How it works" },

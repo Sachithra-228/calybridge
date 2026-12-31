@@ -41,6 +41,7 @@ Open http://localhost:3000.
 - `src/components/keepsake.tsx`, `glass.tsx`: the leaving box and the frosted report on For companies
 - `src/components/vows.tsx`: the four promises, each with something to try
 - `src/components/name.tsx`, `sand.tsx`: how the name came about, and the sand garden on About
+- `src/components/letter.tsx`, `voice.tsx`: the letter and the phone line on Talk to us. The letter opens in the visitor's own email; nothing is stored
 - `public/brand/`: logo files
 
 ## Colours
