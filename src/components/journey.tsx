@@ -11,7 +11,7 @@ const STAGES = [
   { title: "Then the company hears.", text: "They find the person they were missing. You find your place." },
 ];
 const LINES = [
-  { y: 256, cv: "Led a team of 12 in a busy contact centre", need: "Leads a team" },
+  { y: 256, cv: "Led a team of 12 customer service staff", need: "Leads a team" },
   { y: 286, cv: "Trained 40 new starters in four years", need: "Trains new staff" },
   { y: 316, cv: "Planned the weekly shift rosters", need: "Plans the day" },
 ];
@@ -50,20 +50,21 @@ function Paper() {
         <path d="M50 108C51 94 62 89 72 88L78 96L84 88C94 89 105 94 106 108Z" fill="#3368a0" />
         <path d="M72 88L78 96L84 88L87 90L78 104L69 90Z" fill="#fff" />
       </g>
-      <text x="126" y="66" className="light name">Nadeesha Perera</text>
-      <text x="126" y="86" className="cv-job mint">Customer Service Team Leader</text>
-      <text x="126" y="104" className="cv-text mint">Colombo 05 · nadeesha@example.com</text>
+      <text x="126" y="62" className="light cv-title">Customer Service</text>
+      <text x="126" y="83" className="light cv-title">Team Leader</text>
+      <text x="126" y="103" className="cv-text mint">11 years of experience · Colombo</text>
 
-      <text x="48" y="146" className="cv-head">Profile</text>
-      <text x="48" y="163" className="cv-text">Eleven years of looking after customers, and the</text>
-      <text x="48" y="178" className="cv-text">people who look after them. Calm on a busy day.</text>
+      <text x="48" y="144" className="cv-head">Profile</text>
+      <text x="48" y="160" className="cv-text">Customer service leader with a background in</text>
+      <text x="48" y="174" className="cv-text">contact centres, team training and shift planning.</text>
 
-      <text x="48" y="203" className="cv-head">Experience</text>
-      <text x="48" y="221" className="cv-job">Customer Service Team Leader</text>
-      <text x="332" y="221" textAnchor="end" className="cv-text">2019 – 2026</text>
+      <text x="48" y="197" className="cv-head">Experience</text>
+      <text x="48" y="214" className="cv-job">Customer Service Team Leader</text>
+      <text x="332" y="214" textAnchor="end" className="cv-text">2019 – 2026</text>
+      <text x="48" y="230" className="cv-text">Contact centre, Colombo</text>
       <text x="48" y="348" className="cv-job">Customer Service Officer</text>
       <text x="332" y="348" textAnchor="end" className="cv-text">2015 – 2019</text>
-      <text x="48" y="364" className="cv-text">Answered 60 calls a day. Kept every promise made.</text>
+      <text x="48" y="364" className="cv-text">Handled 60 customer calls a day</text>
 
       <text x="48" y="391" className="cv-head">Education</text>
       <text x="48" y="408" className="cv-text">Diploma in Business</text>
@@ -219,7 +220,7 @@ export function Journey() {
               <li key={s.title} className={i === now ? "now" : undefined}>
                 <h2>{s.title}</h2>
                 <p>{s.text}</p>
-                {i === 0 && <small>Nadeesha is an invented example.</small>}
+                {i === 0 && <small>The CV shown is an invented example.</small>}
               </li>
             ))}
           </ol>

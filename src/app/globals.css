@@ -88,6 +88,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .journey .mint { fill: var(--mint); }
 .slot { fill: none; stroke: #9fb7c8; stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
 .paper { fill: #fff; stroke: #e1e7ea; filter: drop-shadow(0 14px 22px rgba(31, 42, 53, 0.13)); }
+.journey .cv-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .journey .cv-head { font-size: 13px; font-weight: 700; fill: var(--blue); }
 .journey .cv-job { font-size: 13.5px; font-weight: 700; }
 .journey .cv-text { font-size: 11.5px; fill: var(--ink-soft); }
