@@ -28,6 +28,8 @@ Open http://localhost:3000.
 - `src/app/globals.css`: colours and layout
 - `src/components/intro.tsx`, `src/app/loader.css`: opening animation. It plays once per browser session, then the logo moves into the header.
 - `src/components/loader.tsx`: the same animation as a looping loading screen, for later features
+- `src/components/landscape.tsx`: the viaduct scene behind the home headline
+- `src/components/evidence.tsx`, `example.ts`: how one CV line leads to a direction, with an invented person
 - `src/components/crossing.tsx`: the bridge that builds as you scroll
 - `src/components/divider.tsx`: curved and arched section edges
 - `src/components/motion.tsx`: scroll helpers. Motion turns off for visitors who ask for reduced motion.

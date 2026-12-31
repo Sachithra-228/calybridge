@@ -1,33 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-const DIRECTIONS = [
-  {
-    band: "Direct",
-    gap: 60,
-    meaning: "Work this person could step into now",
-    role: "Customer operations supervisor",
-    evidence: ["“Led a team of 12 across two shifts”", "“Cut average call waiting time by a third”"],
-    next: "Update the CV to lead with team results, then speak to two people already in the role.",
-  },
-  {
-    band: "Transfer",
-    gap: 150,
-    meaning: "The same strengths in a different setting",
-    role: "Training coordinator",
-    evidence: ["“Trained 40 new starters over three years”", "“Wrote the team’s call handling guide”"],
-    next: "Turn the call handling guide into a short portfolio piece to show at interviews.",
-  },
-  {
-    band: "Bridge",
-    gap: 270,
-    meaning: "Reachable after some learning or practice",
-    role: "Human resources officer",
-    evidence: ["“Handled shift rosters and leave for the team”", "“Sat on interview panels for new agents”"],
-    next: "Compare two part-time HR certificates and ask what employers accept.",
-  },
-];
+import { DIRECTIONS } from "@/components/example";
 
 /** The further the move, the wider the gap the bridge has to span. */
 function Gap({ width }: { width: number }) {
