@@ -13,7 +13,7 @@ export function Header() {
   const spot = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
-  // One highlight for the whole menu: it rests on this page's tab and slides to the tab you point at
+  // One line for the whole menu: it rests under this page's tab and slides to the tab you point at
   const moveTo = (link: HTMLElement | null) => {
     const s = spot.current;
     if (!s) return;
@@ -21,8 +21,9 @@ export function Header() {
     s.style.opacity = link ? "1" : "0";
     if (!link) return;
     if (appearing) s.style.transitionProperty = "opacity";
-    s.style.width = `${link.offsetWidth}px`;
-    s.style.transform = `translateX(${link.offsetLeft}px)`;
+    const pad = parseFloat(getComputedStyle(link).paddingLeft);
+    s.style.width = `${link.offsetWidth - pad * 2}px`;
+    s.style.transform = `translateX(${link.offsetLeft + pad}px)`;
     if (appearing) {
       void s.offsetWidth;
       s.style.transitionProperty = "";

@@ -48,8 +48,8 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .logo-mark { left: 0; top: 0; width: 25.85%; }
 .logo-word { left: 27.28%; top: 30.77%; width: 72.72%; }
 .site-header nav { position: relative; display: flex; align-items: center; font-size: 1rem; font-weight: 600; }
-.tab { position: relative; padding: 9px clamp(9px, 1.15vw, 16px); border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.spot { position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; border-radius: 999px; background: var(--blue-deep); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
+.tab { position: relative; padding: 9px clamp(9px, 1.15vw, 16px); border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.spot { position: absolute; left: 0; top: 50%; height: 3px; margin-top: 15px; background: var(--mint); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
 .site-header nav .button { margin-left: 16px; }
 .site-header .button[aria-current] { background: var(--mint); }
 .side-foot, .side-mark { display: none; }
@@ -644,7 +644,7 @@ footer .wrap > p { color: #c9d8e4; }
   .site-header.open nav { visibility: visible; transform: none; transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1); }
   .spot { display: none; }
   .tab { margin: 0 -16px; padding: clamp(6px, 1.2vh, 12px) 16px; border-radius: 16px; }
-  .tab[aria-current], .tab:active { background: var(--blue-deep); }
+  .tab[aria-current], .tab:active { text-decoration: underline var(--mint) 3px; text-underline-offset: 8px; }
   .site-header nav .button { align-self: flex-start; margin: 20px 0 32px; padding: 14px 28px; font-size: 1.25rem; letter-spacing: 0; }
   .side-foot { display: grid; justify-items: start; gap: 4px; margin-top: auto; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; }
   .side-foot a { padding: 6px 0; text-decoration: none; }
