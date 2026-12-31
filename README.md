@@ -37,7 +37,9 @@ Open http://localhost:3000.
 - `src/components/closing.tsx`, `footer.tsx`: the arch that opens into the footer
 - `src/components/motion.tsx`: scroll helpers. Motion turns off for visitors who ask for reduced motion.
 - `src/components/walk.tsx`: the five steps as a walk along a viaduct (How it works)
-- `src/components/gorge.tsx`, `example.ts`: the Direct, Transfer and Bridge scene (an invented person)
+- `src/components/way.tsx`, `example.ts`: the Direct, Transfer and Bridge scene (an invented person)
+- `src/components/keepsake.tsx`, `glass.tsx`: the leaving box and the frosted report on For companies
+- `src/components/vows.tsx`: the four promises, each with something to try
 - `public/brand/`: logo files
 
 ## Colours
