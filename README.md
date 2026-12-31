@@ -2,7 +2,7 @@
 
 Calybridge by Sandbox: a career transition platform that helps people find their next direction, with clear career paths, evidence from their own experience, and support along the way.
 
-This repository currently holds the landing page. Product features will be added step by step.
+This repository currently holds the public site. Product features will be added step by step.
 
 ## Run it
 
@@ -23,9 +23,14 @@ Open http://localhost:3000.
 
 ## Where things are
 
-- `src/app/page.tsx`: landing page content
+- `src/app/page.tsx`: home page. Each other page has its own folder in `src/app/`.
+- `src/lib.ts`: menu items and contact email
 - `src/app/globals.css`: colours and layout
-- `src/components/loader.tsx`, `src/app/loader.css`: loading screen. It plays once per browser session.
+- `src/components/intro.tsx`, `src/app/loader.css`: opening animation. It plays once per browser session, then the logo moves into the header.
+- `src/components/loader.tsx`: the same animation as a looping loading screen, for later features
+- `src/components/crossing.tsx`: the bridge that builds as you scroll
+- `src/components/divider.tsx`: curved and arched section edges
+- `src/components/motion.tsx`: scroll helpers. Motion turns off for visitors who ask for reduced motion.
 - `src/components/directions.tsx`: the Direct, Transfer and Bridge example (an invented person)
 - `public/brand/`: logo files
 

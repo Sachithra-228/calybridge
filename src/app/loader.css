@@ -3,25 +3,32 @@
 .cb-loader svg{overflow:visible} .cb-mark{width:min(200px,46vw)} .cb-word{width:min(230px,54vw)}
 .cb-loader p{margin:0;color:#F2EFE7;font:500 16px/1.5 "Manrope Variable","Segoe UI",system-ui,sans-serif}
 .cb-loader .cb-arch,.cb-loader .cb-dx,.cb-loader .cb-dy,.cb-loader .cb-all{animation-duration:3.6s;animation-iteration-count:infinite}
-.cb-arch{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation-timing-function:ease-out}
-.cb-a1{animation-name:cb-a1} .cb-a2{animation-name:cb-a2} .cb-a3{animation-name:cb-a3}
+.cb-loader .cb-arch{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation-timing-function:ease-out}
+.cb-loader .cb-a1{animation-name:cb-a1} .cb-loader .cb-a2{animation-name:cb-a2} .cb-loader .cb-a3{animation-name:cb-a3}
 @keyframes cb-a1{0%,2%{stroke-dashoffset:1;opacity:0}3%{opacity:1}15%,100%{stroke-dashoffset:0;opacity:1}}
 @keyframes cb-a2{0%,17%{stroke-dashoffset:1;opacity:0}18%{opacity:1}31%,100%{stroke-dashoffset:0;opacity:1}}
 @keyframes cb-a3{0%,34%{stroke-dashoffset:1;opacity:0}35%{opacity:1}50%,100%{stroke-dashoffset:0;opacity:1}}
-.cb-dx{animation-name:cb-dx;animation-timing-function:linear} .cb-dy{animation-name:cb-dy}
+.cb-loader .cb-dx{animation-name:cb-dx;animation-timing-function:linear} .cb-loader .cb-dy{animation-name:cb-dy}
 @keyframes cb-dx{0%,6%{transform:translateX(-192px)}19%,23%{transform:translateX(-130px)}36%,40%{transform:translateX(-74px)}54%,100%{transform:translateX(0)}}
 @keyframes cb-dy{0%,6%{transform:translateY(155px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}13%{transform:translateY(46px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
 19%,23%{transform:translateY(78px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}30%{transform:translateY(12px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
 36%,40%{transform:translateY(42px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}48%{transform:translateY(-26px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}54%,100%{transform:translateY(0)}}
 /* small, soft landing on each arch */
-.cb-sq{animation:cb-sq 3.6s infinite ease-out;transform-box:fill-box;transform-origin:50% 100%}
+.cb-loader .cb-sq{animation:cb-sq 3.6s infinite ease-out;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes cb-sq{0%,18.5%,23%,35.5%,40%,53.5%,59%,100%{transform:scale(1)}20%,37%,55%{transform:scale(1.07,.92)}}
-.cb-all{animation-name:cb-all} @keyframes cb-all{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.cb-loader *{animation:none!important}.cb-arch{stroke-dashoffset:0;opacity:1}}
+.cb-loader .cb-all{animation-name:cb-all} @keyframes cb-all{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cb-loader *{animation:none!important}.cb-loader .cb-arch{stroke-dashoffset:0;opacity:1}}
 
-/* First visit of a session: plays once, then clears. CSS only, so it never traps the page if scripts fail. */
-.cb-intro{animation:cb-out .4s ease 2.35s forwards}
-.cb-intro .cb-arch,.cb-intro .cb-dx,.cb-intro .cb-dy,.cb-intro .cb-all,.cb-intro .cb-sq{animation-iteration-count:1;animation-fill-mode:forwards}
+/* First visit of a session. Plays once, then <Intro> carries the logo up into the header.
+   If scripts never arrive, the plain fade below still clears it. */
+.cb-loader.cb-intro{background:none;animation:cb-out .4s ease 2.9s forwards}
+.cb-intro .cb-field{position:absolute;inset:0;background:#3368A0}
+.cb-intro .cb-mark,.cb-intro .cb-word,.cb-intro p{position:relative;transform-origin:0 0}
+.cb-intro .cb-arch,.cb-intro .cb-all,.cb-intro .cb-dx,.cb-intro .cb-dy,.cb-intro .cb-sq{animation-iteration-count:1;animation-fill-mode:forwards}
+.cb-intro .cb-all{animation-name:cb-in}
+.cb-intro.cb-landing{animation:none}
 .cb-seen .cb-intro{display:none}
+.cb-moving .site-header .logo{visibility:hidden}
+@keyframes cb-in{0%{opacity:0}4%,100%{opacity:1}}
 @keyframes cb-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.cb-intro{display:none}}
