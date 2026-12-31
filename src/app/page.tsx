@@ -6,6 +6,7 @@ import { Curve } from "@/components/divider";
 import { Journey } from "@/components/journey";
 import { Landscape } from "@/components/landscape";
 import { World } from "@/components/world";
+import { TALK } from "@/lib";
 
 const HEADLINE = "Everything you have done leads somewhere.";
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
           </h1>
           <p>When work ends or stops moving, Calybridge helps you see what comes next, and walks with you towards it.</p>
           <div className="actions">
-            <Link className="button light" href="/contact">Talk to us</Link>
+            <Link className="button light" href={TALK}>Talk to us</Link>
             <Link className="button line" href="/how-it-works">See how it works</Link>
           </div>
         </div>

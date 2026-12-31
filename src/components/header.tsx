@@ -9,7 +9,6 @@ import { EMAIL, PAGES } from "@/lib";
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [drop, setDrop] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const spot = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -23,19 +22,16 @@ export function Header() {
     if (!link) return;
     if (appearing) s.style.transitionProperty = "opacity";
     s.style.width = `${link.offsetWidth}px`;
-    s.style.transform = `translateX(${link.getBoundingClientRect().left - nav.current!.getBoundingClientRect().left}px)`;
+    s.style.transform = `translateX(${link.offsetLeft}px)`;
     if (appearing) {
       void s.offsetWidth;
       s.style.transitionProperty = "";
     }
   };
-  const tabOf = (el: Element) => el.closest(".tab-group")?.querySelector<HTMLElement>("a.tab") ?? el.closest<HTMLElement>("a.tab");
-  const here = () => nav.current?.querySelector<HTMLElement>("a.tab[data-here]") ?? null;
-  const rest = () => moveTo(here());
+  const rest = () => moveTo(nav.current?.querySelector<HTMLElement>("a.tab[aria-current]") ?? null);
 
   useLayoutEffect(() => {
     setOpen(false);
-    setDrop(false);
     rest();
     addEventListener("resize", rest);
     document.fonts.ready.then(rest);
@@ -79,39 +75,18 @@ export function Header() {
           id="nav"
           ref={nav}
           aria-label="Main"
-          onPointerOver={(e) => moveTo(tabOf(e.target as Element) ?? here())}
+          onPointerOver={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab") ?? nav.current!.querySelector<HTMLElement>("a.tab[aria-current]"))}
           onPointerLeave={rest}
-          onFocus={(e) => moveTo(tabOf(e.target as Element))}
+          onFocus={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab"))}
           onBlur={rest}
           onClick={(e) => (e.target as Element).closest("a") && setOpen(false)}
         >
           <span ref={spot} className="spot" aria-hidden="true" />
-          {PAGES.filter((p) => p.href !== "/contact").map((p) => {
-            const about = p.href === "/about";
-            const tab = (
-              <Link key={p.href} href={p.href} className="tab" data-here={path === p.href || (about && path === "/contact") ? "" : undefined} aria-current={path === p.href ? "page" : undefined}>
-                {p.label}
-              </Link>
-            );
-            if (!about) return tab;
-            // Talk to us waits under About until you point at it or reach it with the keyboard
-            return (
-              <div
-                key={p.href}
-                className={drop ? "tab-group down" : "tab-group"}
-                onPointerEnter={(e) => e.pointerType === "mouse" && setDrop(true)}
-                onPointerLeave={() => setDrop(false)}
-                onFocus={(e) => e.target.matches(":focus-visible") && setDrop(true)}
-                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDrop(false)}
-                onKeyDown={(e) => e.key === "Escape" && setDrop(false)}
-              >
-                {tab}
-                <div className="under">
-                  <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined} onClick={() => setDrop(false)}>Talk to us</Link>
-                </div>
-              </div>
-            );
-          })}
+          {PAGES.map((p) => (
+            <Link key={p.href} href={p.href} className="tab" aria-current={path === p.href ? "page" : undefined}>
+              {p.label}
+            </Link>
+          ))}
           <Link href="/register" className="button light" aria-current={path === "/register" ? "page" : undefined}>
             Register
           </Link>

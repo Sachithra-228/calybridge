@@ -10,11 +10,13 @@ export async function send(data: Record<string, unknown>): Promise<{ ok: boolean
   }
 }
 
+/** The letter, near the end of About */
+export const TALK = "/about#talk";
+
 export const PAGES = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/directions", label: "Directions" },
   { href: "/companies", label: "For companies" },
   { href: "/promises", label: "Our promises" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Talk to us" },
 ];

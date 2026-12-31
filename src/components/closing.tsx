@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { useScroll } from "@/components/motion";
+import { TALK } from "@/lib";
 
 /** The last word on each page. It arrives as an arch that opens to full width while you scroll, then runs into the footer. */
 export function Closing({ from = "#fff", title = "Not sure what comes next? Start with a conversation." }: { from?: string; title?: string }) {
@@ -22,7 +23,7 @@ export function Closing({ from = "#fff", title = "Not sure what comes next? Star
       <div ref={sheet}>
         <div className="wrap">
           <h2>{title}</h2>
-          <Link className="button light" href="/contact">Talk to us</Link>
+          <Link className="button light" href={TALK}>Talk to us</Link>
         </div>
       </div>
     </section>

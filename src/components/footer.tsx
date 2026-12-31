@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Word } from "@/components/logo";
 import { useScroll } from "@/components/motion";
-import { EMAIL, PAGES } from "@/lib";
+import { EMAIL, PAGES, TALK } from "@/lib";
 
 export function Footer() {
   const name = useRef<HTMLDivElement>(null);
@@ -22,6 +22,7 @@ export function Footer() {
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href}>{p.label}</Link>
           ))}
+          <Link href={TALK}>Talk to us</Link>
           <Link href="/register">Register</Link>
         </nav>
         <address>

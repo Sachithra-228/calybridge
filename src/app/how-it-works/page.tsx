@@ -4,6 +4,7 @@ import { Closing } from "@/components/closing";
 import { Curve } from "@/components/divider";
 import { PageHero } from "@/components/page-hero";
 import { Walk } from "@/components/walk";
+import { TALK } from "@/lib";
 
 export const metadata: Metadata = { title: "How it works", description: "Five steps from sharing your CV to taking your first step." };
 
@@ -26,7 +27,7 @@ export default function HowItWorks() {
         <div className="wrap split">
           <div data-reveal="left">
             <h2>Before you begin</h2>
-            <p className="lead">Something else on your mind? <Link href="/contact">Ask us</Link>.</p>
+            <p className="lead">Something else on your mind? <Link href={TALK}>Ask us</Link>.</p>
           </div>
           <div className="asks">
             {ASKS.map((x, i) => (

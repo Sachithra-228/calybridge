@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "@/components/logo";
-import { EMAIL, send } from "@/lib";
+import { EMAIL, send, TALK } from "@/lib";
 
 /** Register: the pass fills in while you type. Once the registration is sent, the person crosses and the pass is stamped. */
 export function Join() {
@@ -36,7 +36,7 @@ export function Join() {
             <>
               <h1 ref={title} tabIndex={-1}>{preview ? "This is how it will look." : `You are registered, ${name.trim()}.`}</h1>
               <p>{preview ? "Preview on this computer: mail is not set up yet, so nothing was sent." : <>We will write to <b>{email}</b> when Calybridge opens.</>}</p>
-              <p>Want to tell us more now? <Link href="/contact">Write us a letter</Link>.</p>
+              <p>Want to tell us more now? <Link href={TALK}>Write us a letter</Link>.</p>
             </>
           ) : (
             <>

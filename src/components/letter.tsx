@@ -127,9 +127,9 @@ export function Letter() {
   };
 
   return (
-    <section className={`post ${stage === "open" ? "" : "shut"} ${stage}`}>
+    <section id="talk" className={`post ${stage === "open" ? "" : "shut"} ${stage}`}>
       <div className="wrap post-top">
-        <h1>Tell us where you are. We will listen first.</h1>
+        <h2>Tell us where you are. We will listen first.</h2>
         <p>You do not need to have it worked out. Fill in what you can.</p>
       </div>
       <div className="envelope" ref={box}>

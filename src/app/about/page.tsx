@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Closing } from "@/components/closing";
 import { Curve } from "@/components/divider";
+import { Letter } from "@/components/letter";
 import { Name } from "@/components/name";
 import { PageHero } from "@/components/page-hero";
 import { Sand } from "@/components/sand";
+import { Voice } from "@/components/voice";
 
-export const metadata: Metadata = { title: "About", description: "Why Calybridge exists, and who is building it." };
+export const metadata: Metadata = { title: "About", description: "Why Calybridge exists, and who is building it, and how to talk to them." };
 
 export default function About() {
   return (
@@ -23,7 +24,11 @@ export default function About() {
           <a className="button" href="https://sandbox.lk">Visit sandbox.lk</a>
         </div>
       </section>
-      <Closing from="#ebe5d6" />
+      <Curve from="#ebe5d6" to="var(--blue)" />
+      <Letter />
+      <Curve from="var(--blue)" to="var(--cream)" />
+      <Voice />
+      <Curve from="var(--cream)" to="var(--blue-deep)" />
     </>
   );
 }
