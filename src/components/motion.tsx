@@ -33,6 +33,37 @@ export function useScroll(ref: RefObject<Element | null>, draw: (p: number) => v
   }, [ref, mode]);
 }
 
+/** Like useScroll "pinned", but eases towards the scroll position so wheel steps feel like one movement. */
+export function useGlide(ref: RefObject<Element | null>, draw: (p: number) => void) {
+  const saved = useRef(draw);
+  saved.current = draw;
+  const target = useRef(0);
+  const at = useRef(-1);
+  const frame = useRef(0);
+  useScroll(
+    ref,
+    (p) => {
+      target.current = p;
+      if (at.current < 0) at.current = p;
+      const step = () => {
+        const gap = target.current - at.current;
+        at.current = Math.abs(gap) < 0.0002 ? target.current : at.current + gap * 0.14;
+        saved.current(at.current);
+        frame.current = at.current === target.current ? 0 : requestAnimationFrame(step);
+      };
+      frame.current ||= requestAnimationFrame(step);
+    },
+    "pinned",
+  );
+  useLayoutEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    },
+    [],
+  );
+}
+
 /** Turns on every [data-reveal] element as it scrolls into view. Mounted once in the layout. */
 export function Reveals() {
   const path = usePathname();
