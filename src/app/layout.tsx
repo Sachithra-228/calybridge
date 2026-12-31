@@ -26,7 +26,7 @@ try{if(sessionStorage.getItem("cb-intro"))c.add("cb-seen","cb-ready");else sessi
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <a className="skip" href="#main">Skip to content</a>

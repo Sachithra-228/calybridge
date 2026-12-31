@@ -9,6 +9,7 @@ import { EMAIL, PAGES } from "@/lib";
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const spot = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -22,16 +23,19 @@ export function Header() {
     if (!link) return;
     if (appearing) s.style.transitionProperty = "opacity";
     s.style.width = `${link.offsetWidth}px`;
-    s.style.transform = `translateX(${link.offsetLeft}px)`;
+    s.style.transform = `translateX(${link.getBoundingClientRect().left - nav.current!.getBoundingClientRect().left}px)`;
     if (appearing) {
       void s.offsetWidth;
       s.style.transitionProperty = "";
     }
   };
-  const rest = () => moveTo(nav.current?.querySelector<HTMLElement>("a.tab[aria-current]") ?? null);
+  const tabOf = (el: Element) => el.closest(".tab-group")?.querySelector<HTMLElement>("a.tab") ?? el.closest<HTMLElement>("a.tab");
+  const here = () => nav.current?.querySelector<HTMLElement>("a.tab[data-here]") ?? null;
+  const rest = () => moveTo(here());
 
   useLayoutEffect(() => {
     setOpen(false);
+    setDrop(false);
     rest();
     addEventListener("resize", rest);
     document.fonts.ready.then(rest);
@@ -48,7 +52,7 @@ export function Header() {
       setOpen(false);
       button.current?.focus();
     };
-    const wide = matchMedia("(min-width: 1121px)");
+    const wide = matchMedia("(min-width: 1021px)");
     const widen = () => setOpen(false);
     root.style.overflow = "hidden";
     behind.forEach((el) => (el.inert = true));
@@ -75,18 +79,39 @@ export function Header() {
           id="nav"
           ref={nav}
           aria-label="Main"
-          onPointerOver={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab") ?? nav.current!.querySelector<HTMLElement>("a.tab[aria-current]"))}
+          onPointerOver={(e) => moveTo(tabOf(e.target as Element) ?? here())}
           onPointerLeave={rest}
-          onFocus={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab"))}
+          onFocus={(e) => moveTo(tabOf(e.target as Element))}
           onBlur={rest}
           onClick={(e) => (e.target as Element).closest("a") && setOpen(false)}
         >
           <span ref={spot} className="spot" aria-hidden="true" />
-          {PAGES.map((p) => (
-            <Link key={p.href} href={p.href} className="tab" aria-current={path === p.href ? "page" : undefined}>
-              {p.label}
-            </Link>
-          ))}
+          {PAGES.filter((p) => p.href !== "/contact").map((p) => {
+            const about = p.href === "/about";
+            const tab = (
+              <Link key={p.href} href={p.href} className="tab" data-here={path === p.href || (about && path === "/contact") ? "" : undefined} aria-current={path === p.href ? "page" : undefined}>
+                {p.label}
+              </Link>
+            );
+            if (!about) return tab;
+            // Talk to us waits under About until you point at it or reach it with the keyboard
+            return (
+              <div
+                key={p.href}
+                className={drop ? "tab-group down" : "tab-group"}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setDrop(true)}
+                onPointerLeave={() => setDrop(false)}
+                onFocus={(e) => e.target.matches(":focus-visible") && setDrop(true)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDrop(false)}
+                onKeyDown={(e) => e.key === "Escape" && setDrop(false)}
+              >
+                {tab}
+                <div className="under">
+                  <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined} onClick={() => setDrop(false)}>Talk to us</Link>
+                </div>
+              </div>
+            );
+          })}
           <Link href="/register" className="button light" aria-current={path === "/register" ? "page" : undefined}>
             Register
           </Link>
