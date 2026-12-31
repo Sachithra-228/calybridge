@@ -62,8 +62,8 @@ export function Journey() {
 
       const drop = seg(0, 0.65);
       set("cv", (el) => {
-        el.style.opacity = String(clamp(drop * 1.6) * (1 - seg(2.95, 0.35)));
-        el.setAttribute("transform", `translate(${((drop - 1) * 300).toFixed(1)} 0) rotate(${((1 - drop) * -6).toFixed(2)} 190 240)`);
+        el.style.opacity = String(1 - seg(2.95, 0.35));
+        el.setAttribute("transform", `translate(${((1 - drop) * 60).toFixed(1)} ${((1 - drop) * 300).toFixed(1)}) rotate(${((1 - drop) * 7).toFixed(2)} 190 240)`);
       });
       fade("slot", 1 - seg(0.45, 0.2));
       fade("hint", 1 - clamp(drop * 6));
@@ -155,7 +155,13 @@ export function Journey() {
     },
     "pinned",
   );
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0; // or the next mount would think it is still gliding
+    },
+    [],
+  );
 
   const drift = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;

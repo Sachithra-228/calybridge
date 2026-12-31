@@ -165,7 +165,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .js .world.through ol > .world-last { opacity: 0; transition: opacity 0.2s; }
 
 /* The next section is already arriving when the logo has opened */
-.js .world + .doors { position: relative; z-index: 1; margin-top: -45vh; }
+.js .world + .doors { position: relative; z-index: 1; margin-top: -58vh; padding-top: 8px; }
 
 /* Comparison */
 .compare { background: #fff; padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 8vw, 112px); }
