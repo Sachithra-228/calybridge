@@ -531,19 +531,20 @@ html:not(.js) .name-end > span:first-child { display: none; }
 .env-flap { position: absolute; left: 0; right: 0; bottom: 0; height: var(--pocket); background: #f2efe7; clip-path: polygon(0 0, 100% 0, 50% 66%); transform: scaleY(0); transform-origin: 50% 0; pointer-events: none; }
 .stamp-mark { position: absolute; z-index: 1; right: 4%; bottom: 14%; width: clamp(48px, 7vw, 100px); padding: 1.1%; background: var(--blue); outline: 3px dashed #fff; opacity: 0; transform: scale(2) rotate(18deg); }
 .stamp-mark svg { height: auto; }
-.env-done { position: absolute; left: 0; right: 0; bottom: var(--pocket); display: grid; justify-items: center; gap: 18px; padding: 0 12px clamp(36px, 7vh, 88px); text-align: center; opacity: 0; visibility: hidden; transform: translateY(24px); }
-.env-done h2 { font-size: clamp(2rem, 5vw, 4.75rem); line-height: 1.04; letter-spacing: -0.04em; outline: none; text-wrap: balance; }
-.env-done p { max-width: 32em; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); }
-.env-done > p:last-child { min-height: 1.5em; font-weight: 700; }
-.env-done > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.env-done .button { border: 0; font: inherit; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.env-done { position: absolute; left: 0; right: 0; bottom: 0; display: grid; align-content: center; justify-items: center; gap: 18px; height: min(100%, 100svh - 120px); padding: 7% 11% 0; text-align: center; visibility: hidden; }
+.env-done h2 { font-size: clamp(2.125rem, 5.6vw, 5.25rem); line-height: 1.04; letter-spacing: -0.04em; outline: none; text-wrap: balance; }
+.env-done p { font-size: clamp(1.0625rem, 1.6vw, 1.5rem); overflow-wrap: anywhere; }
+.env-done .preview { padding: 6px 16px; border-radius: 999px; background: #1c3d5d; font-size: 1rem; }
+.flight { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.trap { position: absolute; left: -9999px; }
 .post :focus-visible { outline-color: var(--ink); }
-.env-done :focus-visible { outline-color: #fff; }
 .shut .folio { visibility: hidden; transform: translateY(102%); }
 .shut .env-back i { transform: scaleY(0); }
 .shut .env-flap { transform: none; }
 .shut .stamp-mark { opacity: 1; transform: rotate(6deg); }
-.shut .env-done { opacity: 1; visibility: visible; transform: none; }
+.sent .env-done { visibility: visible; }
+/* The envelope folds away into the plane */
+.sent .env-back, .sent .env-front, .sent .env-flap { opacity: 0; transform: scale(0.12, 0.2) rotate(-24deg); transform-origin: 50% 50%; }
 .env-back i { transform-origin: 50% 100%; }
 @keyframes unfold { from { transform: translateY(72%); } }
 .js.cb-ready .folio { animation: unfold 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -552,7 +553,47 @@ html:not(.js) .name-end > span:first-child { display: none; }
 .js .shut .env-back i { transition: transform 0.22s ease-in 0.85s; }
 .js .shut .env-flap { transition: transform 0.3s ease-out 1.07s; }
 .js .shut .stamp-mark { transition: transform 0.28s cubic-bezier(0.3, 0, 0.3, 1.4) 1.4s, opacity 0.1s 1.4s; }
-.js .shut .env-done { transition: opacity 0.5s 1.2s, transform 0.6s 1.2s, visibility 0s 1.2s; }
+.js .sent .env-back, .js .sent .env-front, .js .sent .env-flap { transition: transform 0.55s cubic-bezier(0.6, 0, 0.8, 0.6), opacity 0.2s 0.35s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(24px); } }
+.js .sent .env-done h2, .js .sent .env-done p { animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s backwards; }
+.js .sent .env-done p { animation-delay: 1.75s; }
+
+/* Register: a pass that fills in as you type */
+.join { background: var(--blue); color: var(--cream); margin-bottom: -1px; overflow: clip; }
+.join > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 110px); min-height: calc(100svh - 80px); padding-top: clamp(20px, 4vh, 40px); padding-bottom: clamp(20px, 4vh, 48px); }
+.join h1 { font-size: clamp(2.5rem, min(5.4vw, 9.5vh), 5.25rem); line-height: 1; letter-spacing: -0.045em; outline: none; overflow-wrap: anywhere; }
+.join-words > p { max-width: 27em; margin-top: 18px; font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.45; overflow-wrap: anywhere; }
+.join form { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.8vh, 16px); max-width: 540px; margin-top: clamp(16px, 3vh, 28px); }
+.join form label:not(.agree) { display: grid; gap: 6px; font-weight: 700; }
+.join form label:not(.agree) input { width: 100%; padding: 13px 18px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 1.1875rem; font-weight: 500; }
+.join .sides { justify-self: start; }
+.join .sides button { padding: 9px 20px; font: inherit; font-weight: 700; color: var(--blue); }
+.join .sides button[aria-pressed="true"] { color: #fff; }
+.agree { display: flex; align-items: flex-start; gap: 12px; line-height: 1.45; cursor: pointer; }
+.agree input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--blue-deep); }
+.join form .button { justify-self: start; padding: 17px 38px; border: 0; font: inherit; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+.join form .button:disabled { opacity: 0.7; cursor: default; }
+.join form > p { font-weight: 700; }
+.join :focus-visible { outline-color: #fff; }
+.pass { position: relative; width: min(100%, 500px); margin: 0 auto; color: var(--ink); transform: rotate(4deg); }
+.pass-main { position: relative; overflow: hidden; border-radius: 30px 30px 0 0; background: linear-gradient(#a9c5dc, #f7f1de); }
+.pass-main > svg { display: block; width: 100%; }
+.pass-main > div { padding: 26px 30px 30px; background: var(--cream); }
+.pass-main strong { display: block; min-height: 1.1em; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+.pass-main strong.empty { color: #9fb0ba; }
+.pass-main span { display: block; margin-top: 8px; font-size: 1.125rem; }
+.pass-stub { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 30px; border-radius: 0 0 30px 30px; background: var(--mint); background-clip: padding-box; border-top: 4px dotted var(--blue); font-weight: 700; transform-origin: 0 0; }
+.pass-stub svg { width: 64px; height: auto; padding: 8px; border-radius: 12px; background: var(--blue-deep); }
+.pass-mark { position: absolute; right: 6%; bottom: 23%; padding: 8px 18px; border: 5px solid var(--blue); border-radius: 14px; color: var(--blue); font-size: clamp(1.25rem, 2.2vw, 1.875rem); font-weight: 800; letter-spacing: -0.02em; background: rgba(242, 239, 231, 0.85); opacity: 0; transform: scale(2.2) rotate(-14deg); }
+.pass .walker { transform: translateX(0); }
+.in-place .pass-mark { opacity: 1; transform: rotate(-14deg); }
+.in-place .pass-stub { transform: translateY(16px) rotate(5deg); }
+.in-place .walker { transform: translateX(338px); }
+.js .in-place .walker { transition: transform 1.5s cubic-bezier(0.5, 0, 0.3, 1); }
+.js .in-place .pass-mark { transition: transform 0.3s cubic-bezier(0.3, 0, 0.3, 1.4) 1.4s, opacity 0.1s 1.4s; }
+.js .in-place .pass-stub { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.8s; }
+@keyframes pass-in { from { transform: translateY(70vh) rotate(16deg); } }
+.js.cb-ready .pass { animation: pass-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 
 /* Talk to us: the phone number over a voice line */
 .voice { background: var(--cream); text-align: center; padding-top: clamp(48px, 8vh, 100px); }
@@ -596,7 +637,7 @@ footer .wrap > p { color: #c9d8e4; }
 @media (min-width: 861px) and (min-height: 640px) {
   .js .vows > ol > li { position: sticky; top: 80px; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .menu { display: block; }
   .home, .menu { position: relative; z-index: 1; }
   .site-header nav { position: fixed; inset: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 104px var(--gutter) 32px; overflow: hidden auto; overscroll-behavior: contain; background: var(--blue); font-size: clamp(1.625rem, 4.4vh, 2.125rem); font-weight: 700; letter-spacing: -0.02em; visibility: hidden; transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1), visibility 0s 0.45s; }
@@ -678,6 +719,8 @@ footer .wrap > p { color: #c9d8e4; }
   .folio > p + p { margin-top: 8px; }
   .folio-end { flex-direction: column; align-items: flex-start; }
   .voice strong { font-size: 11.8vw; }
+  .join > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pass { width: min(88%, 420px); }
   .sand .wrap { padding-bottom: min(52vw, 260px); }
   .doors-names { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: space-around; font-weight: 700; }
   .doors-names span { width: 32.5%; text-align: center; }
@@ -698,6 +741,8 @@ footer .wrap > p { color: #c9d8e4; }
 @media (max-width: 760px) {
 }
 @media (max-width: 460px) {
+  footer nav { font-size: 1.125rem; }
+  .join .sides button { padding: 9px 13px; }
   .logo { width: 164px; }
   .compare th, .compare td { padding-left: 12px; padding-right: 12px; }
 }

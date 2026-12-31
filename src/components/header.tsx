@@ -48,7 +48,7 @@ export function Header() {
       setOpen(false);
       button.current?.focus();
     };
-    const wide = matchMedia("(min-width: 1021px)");
+    const wide = matchMedia("(min-width: 1121px)");
     const widen = () => setOpen(false);
     root.style.overflow = "hidden";
     behind.forEach((el) => (el.inert = true));
@@ -87,8 +87,8 @@ export function Header() {
               {p.label}
             </Link>
           ))}
-          <Link href="/contact" className="button light" aria-current={path === "/contact" ? "page" : undefined}>
-            Talk to us
+          <Link href="/register" className="button light" aria-current={path === "/register" ? "page" : undefined}>
+            Register
           </Link>
           <p className="side-foot">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

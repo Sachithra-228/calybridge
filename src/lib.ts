@@ -1,5 +1,14 @@
 export const EMAIL = "admin@sandbox.lk";
-export const mail = (subject: string, body: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** Posts a letter or a registration. `preview` means this is a developer's machine without mail settings, so nothing was sent. */
+export async function send(data: Record<string, unknown>): Promise<{ ok: boolean; preview?: boolean }> {
+  try {
+    const r = await fetch("/api/post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(25000) });
+    return await r.json();
+  } catch {
+    return { ok: false };
+  }
+}
 
 export const PAGES = [
   { href: "/how-it-works", label: "How it works" },
@@ -7,4 +16,5 @@ export const PAGES = [
   { href: "/companies", label: "For companies" },
   { href: "/promises", label: "Our promises" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Talk to us" },
 ];

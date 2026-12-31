@@ -22,7 +22,7 @@ export function Footer() {
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href}>{p.label}</Link>
           ))}
-          <Link href="/contact">Contact</Link>
+          <Link href="/register">Register</Link>
         </nav>
         <address>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

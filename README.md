@@ -21,6 +21,12 @@ Open http://localhost:3000.
 | `npm run build` | Production build |
 | `npm start` | Serves the production build |
 
+## Mail
+
+The letter on Talk to us and the Register form are emailed to Sandbox over SMTP. Copy `.env.example` to `.env.local` and fill it in. On the live site, add the same values to the host's environment settings.
+
+Without these settings, `npm run dev` shows the full animation and says that nothing was sent. A production build tells the visitor that it could not be sent.
+
 ## Where things are
 
 - `src/app/page.tsx`: home page. Each other page has its own folder in `src/app/`.
@@ -41,7 +47,9 @@ Open http://localhost:3000.
 - `src/components/keepsake.tsx`, `glass.tsx`: the leaving box and the frosted report on For companies
 - `src/components/vows.tsx`: the four promises, each with something to try
 - `src/components/name.tsx`, `sand.tsx`: how the name came about, and the sand garden on About
-- `src/components/letter.tsx`, `voice.tsx`: the letter and the phone line on Talk to us. The letter opens in the visitor's own email; nothing is stored
+- `src/components/letter.tsx`, `voice.tsx`: the letter that leaves as a paper plane, and the phone line, on Talk to us
+- `src/components/join.tsx`: the Register form and its pass
+- `src/app/api/post/route.ts`: emails letters and registrations to Sandbox. Nothing is stored.
 - `public/brand/`: logo files
 
 ## Colours
