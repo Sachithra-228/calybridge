@@ -6,7 +6,6 @@ export const DIRECTIONS = [
     meaning: "Work this person could step into now",
     role: "Customer operations supervisor",
     evidence: ["“Led a team of 12 across two shifts”", "“Cut average call waiting time by a third”"],
-    missing: "Budget planning. The rest is already there.",
     next: "Update the CV to lead with team results, then speak to two people already in the role.",
   },
   {
@@ -15,7 +14,6 @@ export const DIRECTIONS = [
     meaning: "The same strengths in a different setting",
     role: "Training coordinator",
     evidence: ["“Trained 40 new starters over three years”", "“Wrote the team’s call handling guide”"],
-    missing: "Experience designing a course from the beginning.",
     next: "Turn the call handling guide into a short portfolio piece to show at interviews.",
   },
   {
@@ -24,7 +22,6 @@ export const DIRECTIONS = [
     meaning: "Reachable after some learning or practice",
     role: "Human resources officer",
     evidence: ["“Handled shift rosters and leave for the team”", "“Sat on interview panels for new agents”"],
-    missing: "A recognised HR qualification.",
     next: "Compare two part-time HR certificates and ask what employers accept.",
   },
 ];

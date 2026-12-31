@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Closing } from "@/components/closing";
 import { Crossing } from "@/components/crossing";
 import { Curve } from "@/components/divider";
-import { Evidence } from "@/components/evidence";
+import { Journey } from "@/components/journey";
 import { Landscape } from "@/components/landscape";
 
 const HEADLINE = "Everything you have done leads somewhere.";
@@ -37,7 +37,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Evidence />
+      <Journey />
       <Curve from="#fff" to="var(--cream)" />
       <Crossing />
       <Curve from="var(--blue-deep)" to="#fff" />
