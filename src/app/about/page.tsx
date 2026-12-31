@@ -6,7 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import { Sand } from "@/components/sand";
 import { Voice } from "@/components/voice";
 
-export const metadata: Metadata = { title: "About", description: "Why Calybridge exists, and who is building it, and how to talk to them." };
+export const metadata: Metadata = { title: "About", description: "Why CalyBridge exists, and who is building it, and how to talk to them." };
 
 export default function About() {
   return (

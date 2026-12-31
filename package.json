@@ -2,7 +2,7 @@
   "name": "calybridge",
   "version": "0.1.0",
   "private": true,
-  "description": "Calybridge by Sandbox: a career transition platform.",
+  "description": "CalyBridge by Sandbox: a career transition platform.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

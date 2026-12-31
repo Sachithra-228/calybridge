@@ -4,7 +4,7 @@ import { Curve } from "@/components/divider";
 import { PageHero } from "@/components/page-hero";
 import { Vows } from "@/components/vows";
 
-export const metadata: Metadata = { title: "Our promises", description: "Four things Calybridge holds itself to." };
+export const metadata: Metadata = { title: "Our promises", description: "Four things CalyBridge holds itself to." };
 
 const COMPARE = [
   { most: "Begin with a vacancy", ours: "Begins with you" },
@@ -27,7 +27,7 @@ export default function Promises() {
         </div>
           <table>
             <thead>
-              <tr><th scope="col">Many job sites and hiring tools</th><th scope="col">Calybridge</th></tr>
+              <tr><th scope="col">Many job sites and hiring tools</th><th scope="col">CalyBridge</th></tr>
             </thead>
             <tbody>
               {COMPARE.map((c, i) => (

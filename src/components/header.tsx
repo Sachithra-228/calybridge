@@ -63,6 +63,7 @@ export function Header() {
     };
   }, [open]);
 
+  if (path === "/admin") return null; // it has its own menu
   // Register stands alone: only the logo stays, as the way back
   if (path === "/register")
     return (

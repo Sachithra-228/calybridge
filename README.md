@@ -1,6 +1,6 @@
-# Calybridge
+# CalyBridge
 
-Calybridge by Sandbox: a career transition platform that helps people find their next direction, with clear career paths, evidence from their own experience, and support along the way.
+CalyBridge by Sandbox: a career transition platform that helps people find their next direction, with clear career paths, evidence from their own experience, and support along the way.
 
 This repository currently holds the public site. Product features will be added step by step.
 
@@ -49,6 +49,7 @@ Without these settings, `npm run dev` shows the full animation and says that not
 - `src/components/name.tsx`, `sand.tsx`: how the name came about, and the sand garden on About
 - `src/components/letter.tsx`, `voice.tsx`: the letter that leaves as a paper plane, and the phone line, at the end of About
 - `src/components/join.tsx`: the Register form above its bridge
+- `src/app/admin/`, `src/components/desk.tsx`, `desk-data.ts`: admin preview with invented people. Nothing is saved, and there is no sign-in yet: add it before any real data.
 - `src/app/api/post/route.ts`: emails letters and registrations to Sandbox. Nothing is stored.
 - `public/brand/`: logo files
 

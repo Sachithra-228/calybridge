@@ -33,7 +33,7 @@ export function Voice() {
     <section className="voice">
       <div className="wrap">
         <h2>Rather say it out loud?</h2>
-        <p>Call Sandbox, the people building Calybridge.</p>
+        <p>Call Sandbox, the people building CalyBridge.</p>
       </div>
       <a ref={ref} href="tel:+94112199899" data-reveal="voice">
         <strong>+94 11 219 9899</strong>

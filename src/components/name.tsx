@@ -8,7 +8,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 
 const LINES = [
   "Calybrate is how Sandbox helps people understand how they work.",
-  "Calybridge adds the bridge: what to do with that understanding when work changes.",
+  "CalyBridge adds the bridge: what to do with that understanding when work changes.",
   "The arches in our logo rise one after another, and the person stands on the last. You move forward one span at a time, and each one holds.",
 ];
 const ARCHES = [
@@ -17,7 +17,7 @@ const ARCHES = [
   { d: "M138 205V129A42 42 0 0 1 222 129V205", color: "#f2efe7", width: 26 },
 ];
 
-/** How the name came about: "rate" drops out of Calybrate, "ridge" rises in its place, then the logo builds itself. */
+/** How the name came about: "brate" drops out of Calybrate, "Bridge" rises in its place, then the logo builds itself. */
 export function Name() {
   const section = useRef<HTMLElement>(null);
   const word = useRef<HTMLParagraphElement>(null);
@@ -59,11 +59,11 @@ export function Name() {
     <section className="name" ref={section}>
       <div className="name-stage">
         <h2 className="unseen">Why a bridge</h2>
-        <p ref={word} className="name-word" role="img" aria-label="Calybrate becomes Calybridge">
-          <span aria-hidden="true">Calyb</span>
+        <p ref={word} className="name-word" role="img" aria-label="Calybrate becomes CalyBridge">
+          <span aria-hidden="true">Caly</span>
           <span className="name-end" aria-hidden="true">
-            <span data-end>{[..."rate"].map((c, i) => <i key={i}>{c}</i>)}</span>
-            <span data-end>{[..."ridge"].map((c, i) => <i key={i}>{c}</i>)}</span>
+            <span data-end>{[..."brate"].map((c, i) => <i key={i}>{c}</i>)}</span>
+            <span data-end>{[..."Bridge"].map((c, i) => <i key={i}>{c}</i>)}</span>
           </span>
         </p>
         <svg ref={mark} viewBox="0 0 252 224" aria-hidden="true">

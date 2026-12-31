@@ -7,14 +7,14 @@ import { Header } from "@/components/header";
 import { Intro } from "@/components/intro";
 import { Reveals } from "@/components/motion";
 
-const title = "Calybridge | Find your next career direction";
+const title = "CalyBridge | Find your next career direction";
 const description =
-  "Calybridge helps people whose work is changing find their next direction, using evidence from their own experience, with a person beside them.";
+  "CalyBridge helps people whose work is changing find their next direction, using evidence from their own experience, with a person beside them.";
 
 export const metadata: Metadata = {
-  title: { default: title, template: "%s | Calybridge" },
+  title: { default: title, template: "%s | CalyBridge" },
   description,
-  openGraph: { title, description, siteName: "Calybridge", type: "website" },
+  openGraph: { title, description, siteName: "CalyBridge", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#3368A0" };

@@ -10,7 +10,7 @@ export default function Companies() {
   return (
     <>
       <PageHero title="How people leave is part of how you lead." to="var(--mint)">
-        Closing a team is hard on everyone in it. Calybridge gives each person something useful to walk away with.
+        Closing a team is hard on everyone in it. CalyBridge gives each person something useful to walk away with.
       </PageHero>
       <Keepsake />
       <section className="band seen">

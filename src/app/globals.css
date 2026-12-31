@@ -43,10 +43,10 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--blue); color: var(--cream); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; }
 .home { display: block; border-radius: 4px; }
-.logo { position: relative; display: block; width: 190px; aspect-ratio: 975 / 260; }
+.logo { position: relative; display: block; width: 190px; aspect-ratio: 977 / 260; }
 .logo svg { position: absolute; max-width: none; }
-.logo-mark { left: 0; top: 0; width: 25.85%; }
-.logo-word { left: 27.28%; top: 30.77%; width: 72.72%; }
+.logo-mark { left: 0; top: 0; width: 25.80%; }
+.logo-word { left: 27.23%; top: 30.77%; width: 72.77%; }
 .site-header nav { position: relative; display: flex; align-items: center; font-size: 1rem; font-weight: 600; }
 .tab { position: relative; padding: 9px clamp(9px, 1.15vw, 16px); border-radius: 6px; text-decoration: none; white-space: nowrap; }
 .spot { position: absolute; left: 0; top: 50%; height: 3px; margin-top: 15px; background: var(--mint); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.35s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
@@ -621,7 +621,7 @@ footer a { width: fit-content; padding: 4px 0; text-decoration: none; }
 footer a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 footer address { display: grid; align-content: start; gap: 6px; font-style: normal; }
 footer .wrap > p { color: #c9d8e4; }
-.footer-name { position: relative; width: 100%; aspect-ratio: 514 / 132; }
+.footer-name { position: relative; width: 100%; aspect-ratio: 515 / 132; }
 .footer-name svg { position: absolute; left: 2%; top: 0; width: 96%; height: auto; overflow: visible; }
 .footer-name svg:first-child path { fill: #3a6a99; }
 .footer-name .lit { clip-path: inset(-10% var(--fill, 0%) -10% 0); }

@@ -26,7 +26,7 @@ const MODES = [
   { name: "Hybrid", text: "Some days there, some days at home." },
   { name: "Online", text: "The work comes to you, wherever you are." },
 ];
-// The Calybridge mark: each arch as left, right, springing line, foot, stroke, colour
+// The CalyBridge mark: each arch as left, right, springing line, foot, stroke, colour
 const ARCHES = [
   [26, 74, 185.5, 208.5, 19, "#94b6cc"],
   [74, 138, 159, 207, 22, "#c8dfdb"],
@@ -402,7 +402,7 @@ export function World() {
 
   const step = (i: number) => (i === now ? "now" : undefined);
   return (
-    <section className="world" ref={section} aria-label="Where Calybridge looks">
+    <section className="world" ref={section} aria-label="Where CalyBridge looks">
       <div className="world-stage">
         <canvas ref={canvas} aria-hidden="true" />
         <ol>

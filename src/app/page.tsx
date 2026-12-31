@@ -20,7 +20,7 @@ export default function Home() {
               <span key={i} aria-hidden="true" className="word" style={{ "--i": i } as React.CSSProperties}><span>{w}</span> </span>
             ))}
           </h1>
-          <p>When work ends or stops moving, Calybridge helps you see what comes next, and walks with you towards it.</p>
+          <p>When work ends or stops moving, CalyBridge helps you see what comes next, and walks with you towards it.</p>
           <div className="actions">
             <Link className="button light" href={TALK}>Talk to us</Link>
             <Link className="button line" href="/how-it-works">See how it works</Link>

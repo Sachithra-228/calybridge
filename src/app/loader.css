@@ -1,4 +1,4 @@
-/* Calybridge loading screen. A person crosses each arch as it is built. */
+/* CalyBridge loading screen. A person crosses each arch as it is built. */
 .cb-loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#3368A0;z-index:9999}
 .cb-loader svg{overflow:visible} .cb-mark{width:min(200px,46vw)} .cb-word{width:min(230px,54vw)}
 .cb-loader p{margin:0;color:#F2EFE7;font:500 16px/1.5 "Manrope Variable","Segoe UI",system-ui,sans-serif}

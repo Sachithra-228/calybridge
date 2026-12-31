@@ -40,13 +40,13 @@ export async function POST(request: Request) {
   if (data.kind === "letter") {
     const letter = typeof data.text === "string" ? data.text.trim().slice(0, 2000) : "";
     if (!letter) return refuse(400, "form");
-    subject = "Calybridge: a letter from the site";
+    subject = "CalyBridge: a letter from the site";
     text = `${letter}\n\nReply to: ${email}`;
   } else if (data.kind === "register") {
     if (!name || data.consent !== true) return refuse(400, "form");
     const company = line(data.company, 120);
-    subject = "Calybridge: a new registration";
-    text = [`Name: ${name}`, `Email: ${email}`, `For: ${data.side === "team" ? "their company" : "themselves"}`, company && `Company: ${company}`, "Agreed that Sandbox may write to them about Calybridge: yes"].filter(Boolean).join("\n");
+    subject = "CalyBridge: a new registration";
+    text = [`Name: ${name}`, `Email: ${email}`, `For: ${data.side === "team" ? "their company" : "themselves"}`, company && `Company: ${company}`, "Agreed that Sandbox may write to them about CalyBridge: yes"].filter(Boolean).join("\n");
   } else return refuse(400, "form");
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO } = process.env;

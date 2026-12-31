@@ -111,7 +111,7 @@ export function Letter() {
     ? work && `My work has been in ${work}.`
     : people && work ? `We are a team of about ${people} in ${work}.` : people ? `We are a team of about ${people}.` : work && `Our work is in ${work}.`;
   const text = [
-    "Dear Calybridge,",
+    "Dear CalyBridge,",
     [`I am writing for ${me ? "myself" : "my company"}.`, opening, `Right now ${NOW[side][now]}.`, `${me ? "I" : "We"} would most like to know ${WANT[side][want]}.`].filter(Boolean).join(" "),
     name.trim(),
   ].filter(Boolean).join("\n\n");
@@ -136,7 +136,7 @@ export function Letter() {
         <div className="env-back" aria-hidden="true"><i /></div>
         <div className="env-slot">
           <form className="folio" inert={stage !== "open"} onSubmit={(e) => { e.preventDefault(); post(); }}>
-            <p>Dear Calybridge,</p>
+            <p>Dear CalyBridge,</p>
             <p>
               I am writing for{" "}
               <span className="hold"><span className="sides" role="group" aria-label="Who the letter is for">

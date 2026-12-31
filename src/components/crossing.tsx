@@ -61,7 +61,7 @@ export function Crossing() {
   );
 
   return (
-    <section className="crossing" ref={section} aria-label="How Calybridge carries you across">
+    <section className="crossing" ref={section} aria-label="How CalyBridge carries you across">
       <div className="stage">
         <ol ref={captions}>
           {STAGES.map((s, i) => (

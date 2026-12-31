@@ -36,12 +36,12 @@ export function Join() {
           {stage === "done" ? (
             <>
               <h1 ref={title} tabIndex={-1}>{preview ? "This is how it will look." : `You are registered, ${name.trim()}.`}</h1>
-              <p>{preview ? "Preview on this computer: mail is not set up yet, so nothing was sent." : <>We will write to <b>{email}</b> when Calybridge opens.</>}</p>
+              <p>{preview ? "Preview on this computer: mail is not set up yet, so nothing was sent." : <>We will write to <b>{email}</b> when CalyBridge opens.</>}</p>
               <p>Want to tell us more now? <Link href={TALK}>Write us a letter</Link>.</p>
             </>
           ) : (
             <>
-              <h1>Register for Calybridge</h1>
+              <h1>Register for CalyBridge</h1>
               <p>We are still building it. Register, and we will write to you when it opens.</p>
               <form onSubmit={(e) => { e.preventDefault(); submit(); }}>
                 <div className="sides" role="group" aria-label="Who you are registering for">
@@ -57,7 +57,7 @@ export function Join() {
                     <div><label>Company<input required disabled={me} value={company} onChange={(e) => setCompany(e.target.value)} pattern=".*\S.*" maxLength={120} autoComplete="organization" /></label></div>
                   </div>
                 </div>
-                <label className="agree"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>Sandbox may write to me about Calybridge.</span></label>
+                <label className="agree"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>Sandbox may write to me about CalyBridge.</span></label>
                 <input ref={trap} className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <button className="button light" type="submit" disabled={stage === "busy"}>{stage === "busy" ? "Registering" : "Register"}</button>
                 <p role="status">{stage === "failed" && `That did not go through. Please try again, or write to ${EMAIL}.`}</p>
