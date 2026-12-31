@@ -4,14 +4,9 @@ import { Crossing } from "@/components/crossing";
 import { Curve } from "@/components/divider";
 import { Journey } from "@/components/journey";
 import { Landscape } from "@/components/landscape";
+import { World } from "@/components/world";
 
 const HEADLINE = "Everything you have done leads somewhere.";
-const COMPARE = [
-  { most: "Begin with a vacancy", ours: "Begins with you" },
-  { most: "Give you a match score", ours: "Gives you a reason you can check" },
-  { most: "Let the employer look first", ours: "Lets you look first" },
-  { most: "Leave you with a list", ours: "Leaves you with a person and a plan" },
-];
 const DOORS = [
   { href: "/how-it-works", title: "For you", text: "From sharing your CV to your first step.", sky: ["#3368a0", "#c8dfdb"] },
   { href: "/companies", title: "For companies", text: "Something useful for each person who is leaving.", sky: ["#6f9bbf", "#f2efe7"] },
@@ -40,24 +35,7 @@ export default function Home() {
       <Journey />
       <Curve from="#fff" to="var(--cream)" />
       <Crossing />
-      <Curve from="var(--blue-deep)" to="#fff" />
-
-      <section className="compare">
-        <div className="wrap">
-          <h2 data-reveal="up">We looked at how others do this. Then we chose differently.</h2>
-          <table>
-            <thead>
-              <tr><th scope="col">Many job sites and hiring tools</th><th scope="col">Calybridge</th></tr>
-            </thead>
-            <tbody>
-              {COMPARE.map((c, i) => (
-                <tr key={c.ours} data-reveal="swap" style={{ "--i": i } as React.CSSProperties}><td>{c.most}</td><td>{c.ours}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <Curve from="#fff" to="var(--cream)" />
+      <World />
 
       <section className="doors">
         <div className="wrap">

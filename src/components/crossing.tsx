@@ -11,7 +11,7 @@ const STAGES = [
   { title: "And your first step.", text: "You leave with a plan for the next 30 days. It begins with one small thing this week." },
 ];
 
-const BASE = 560;
+const BASE = 640;
 const DEPTH = 16;
 // x0 and x1 are pier centres, top is the crown, w the width of the stone
 const ARCHES = [
@@ -77,6 +77,11 @@ export function Crossing() {
               <stop offset="0" stopColor="#c8dfdb" />
               <stop offset="1" stopColor="#9fc0c4" />
             </linearGradient>
+            {/* The scene settles into the page instead of ending on a line */}
+            <linearGradient id="mist" x2="0" y2="1">
+              <stop offset="0" stopColor="#f2efe7" stopOpacity="0" />
+              <stop offset="0.48" stopColor="#f2efe7" />
+            </linearGradient>
           </defs>
           <path d="M-900 414C-500 380 -100 420 60 418C130 418 162 440 172 500L190 640H-900Z" fill="url(#ground)" />
           <path d="M2200 180C1800 220 1300 190 1130 200C1064 204 1040 236 1034 300L1016 640H2200Z" fill="url(#ground)" />
@@ -85,11 +90,11 @@ export function Crossing() {
             <g key={a.label} ref={(el) => void (spans.current[i] = el)} className="span-arch built" fill="none" strokeWidth={a.w}>
               <path d={shape(a, DEPTH)} pathLength={1} stroke={a.side} />
               <path d={shape(a)} pathLength={1} stroke={a.face} />
-              <text x={(a.x0 + a.x1) / 2 + DEPTH / 2} y="508" textAnchor="middle">{a.label}</text>
+              <text x={(a.x0 + a.x1) / 2 + DEPTH / 2} y="486" textAnchor="middle">{a.label}</text>
             </g>
           ))}
           <text className="far-side" x="1136" y="176" textAnchor="middle">Your first step</text>
-          <path d="M-960 556Q620 520 2200 556V700H-960Z" fill="#28547f" />
+          <rect x="-960" y="500" width="3200" height="200" fill="url(#mist)" />
         </svg>
       </div>
     </section>

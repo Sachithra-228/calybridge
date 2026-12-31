@@ -11,9 +11,9 @@ const STAGES = [
   { tab: "Placed", title: "Then the company hears.", text: "They find the person they were missing. You find your place." },
 ];
 const LINES = [
-  { y: 236, cv: "Led a team of 12", need: "Leads a shift" },
+  { y: 236, cv: "Led a team of 12", need: "Leads a team" },
   { y: 288, cv: "Trained 40 new starters", need: "Trains new staff" },
-  { y: 340, cv: "Planned the shift rosters", need: "Plans the roster" },
+  { y: 340, cv: "Planned the shift rosters", need: "Plans the day" },
 ];
 const PILL = [140, 220, 300];
 const GAP = { x: 825, y: 222 };
@@ -126,7 +126,7 @@ export function Journey() {
             ))}
           </ol>
           <div className="journey-scene">
-            <svg ref={svg} className="found agreed placed" viewBox="0 0 1200 490" role="img" aria-label="An invented example. A customer service lead is matched with an open place in a hotel front office team, says yes, and joins the team.">
+            <svg ref={svg} className="found agreed placed" viewBox="0 0 1200 490" role="img" aria-label="An invented example. A customer service lead is matched with an open place in a bank’s client services team, says yes, and joins the team.">
               {/* The person's side */}
               <g data-part="slot" opacity="0">
                 <rect x="20" y="24" width="340" height="442" rx="8" className="slot" />
@@ -153,13 +153,13 @@ export function Journey() {
 
               {/* The company's side */}
               <rect x="790" y="0" width="390" height="490" rx="8" fill="#3368a0" />
-              <text x="825" y="42" className="light name">A hotel in Kandy</text>
-              <text x="825" y="70" className="mint">Front office team</text>
+              <text x="825" y="42" className="light name">A bank in Colombo</text>
+              <text x="825" y="70" className="mint">Client services team</text>
               {WINDOWS.map(([x, y]) => <Portrait key={`${x}-${y}`} x={x} y={y} back="#c8dfdb" body="#28547f" />)}
               <path d={arch(GAP.x, GAP.y)} className="gap-window" />
               <g data-part="open" opacity="0">
                 <text x="825" y="386" className="mint">Open place</text>
-                <text x="825" y="416" className="light name">Front office supervisor</text>
+                <text x="825" y="416" className="light name">Client services supervisor</text>
               </g>
 
               {/* Why they fit */}
@@ -182,8 +182,8 @@ export function Journey() {
                 <rect x="430" y="56" width="300" height="378" rx="8" className="paper" />
                 <text x="580" y="94" textAnchor="middle" className="small">For you</text>
                 <path d={arch(534, 116)} className="left-behind" />
-                <text x="580" y="262" textAnchor="middle" className="name">Front office supervisor</text>
-                <text x="580" y="290" textAnchor="middle">A hotel in Kandy</text>
+                <text x="580" y="262" textAnchor="middle" className="name">Client services supervisor</text>
+                <text x="580" y="290" textAnchor="middle">A bank in Colombo</text>
                 <rect x="462" y="322" width="236" height="54" rx="27" className="yes" />
                 <text x="580" y="355" textAnchor="middle" className="yes-text strong">Yes, introduce me</text>
                 <text x="580" y="408" textAnchor="middle" className="small">Your choice, always</text>

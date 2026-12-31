@@ -132,12 +132,43 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .plan { stroke: #8fabc0; stroke-width: 2.5; stroke-dasharray: 3 11; stroke-linecap: round; }
 .span-arch path { stroke-dasharray: 1 2; stroke-dashoffset: var(--left, 0); }
 .span-arch:not(.built) text, .stage svg:not(.arrived) .far-side { opacity: 0; }
-.js .crossing { height: 420vh; }
+.js .crossing { height: 380vh; }
 .js .stage { position: sticky; top: 80px; height: calc(100vh - 80px); height: calc(100svh - 80px); }
 .js .stage svg { position: absolute; inset: auto 0 0; height: min(100%, 860px); }
 .js .stage ol { position: absolute; z-index: 1; top: clamp(24px, 6vh, 64px); left: max(0px, (100vw - 1360px) / 2); display: block; padding: 0 var(--gutter); }
 .js .stage li { position: absolute; width: min(35vw, 540px); opacity: 0; transform: translateY(20px); transition: opacity 0.35s, transform 0.5s; }
 .js .stage li.now { opacity: 1; transform: none; transition-delay: 0.2s; }
+
+/* World: globe, then logo, then through it. The canvas ends on the cream of the next section. */
+.world { background: var(--blue-deep); color: var(--cream); }
+.world-stage { position: relative; padding: 72px 0; }
+.world canvas { display: none; width: 100%; height: 78vh; touch-action: pan-y; }
+.world canvas.ready { display: block; }
+.world ol { list-style: none; display: grid; gap: 36px; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter); }
+.world h2 { max-width: 11em; font-size: clamp(2rem, 4.2vw, 3.75rem); }
+.world li > p { max-width: 24em; margin-top: 16px; font-size: 1.25rem; }
+.fields { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 26px; max-width: 24em; margin-top: 20px; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.5; }
+.modes { display: inline-flex; margin-top: 24px; padding: 6px; border-radius: 999px; background: #1f4266; }
+.modes button { padding: 12px 24px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.25s, color 0.25s; }
+.modes button:hover { background: var(--blue); }
+.modes button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.world :focus-visible { outline-color: var(--cream); }
+.js .world { height: 700vh; background: var(--cream); color: var(--ink); margin-bottom: -1px; transition: background 0.6s, color 0.4s; }
+.js .world.night { background: var(--blue-deep); color: var(--cream); }
+.js .world-stage { position: sticky; top: 80px; height: calc(100vh - 80px); height: calc(100svh - 80px); padding: 0; overflow: hidden; }
+.js .world canvas { position: absolute; inset: 0; height: 100%; cursor: grab; }
+.js .world canvas:active { cursor: grabbing; }
+.js .world ol { position: absolute; inset: 0 max(0px, (100% - 1360px) / 2); display: grid; align-items: center; pointer-events: none; }
+.js .world ol > li { grid-area: 1 / 1; width: min(42vw, 600px); opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity 0.3s, transform 0.45s, visibility 0s 0.3s; }
+.js .world ol > li.now { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity 0.45s 0.2s, transform 0.55s 0.2s; }
+.js .fields li { opacity: 0.35; transition: opacity 0.4s; }
+.js .fields li.on { opacity: 1; }
+.js .world ol > .world-last { align-self: end; justify-self: center; width: auto; padding-bottom: clamp(20px, 6vh, 64px); text-align: center; }
+.world-last h2 { max-width: none; font-size: clamp(1.5rem, 2.8vw, 2.5rem); }
+.js .world.through ol > .world-last { opacity: 0; transition: opacity 0.2s; }
+
+/* The next section is already arriving when the logo has opened */
+.js .world + .doors { position: relative; z-index: 1; margin-top: -45vh; }
 
 /* Comparison */
 .compare { background: #fff; padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 8vw, 112px); }
@@ -264,6 +295,12 @@ footer nav a { padding: 4px 0; }
   .site-header nav .button { margin-top: 12px; }
 }
 @media (max-width: 960px) {
+  .js .world ol { align-items: start; padding-top: clamp(20px, 4vh, 44px); }
+  .js .world ol > li { width: calc(100vw - 2 * var(--gutter)); }
+  .world li > p { margin-top: 10px; font-size: 1.125rem; }
+  .fields { margin-top: 12px; gap: 0 18px; }
+  .modes { margin-top: 16px; }
+  .modes button { padding: 10px 18px; }
   .journey li { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
   .js .journey-scene { margin-inline: calc(-1 * var(--gutter)); }
   .journey-rail button { font-size: 0.875rem; }
