@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { motionOn, useScroll } from "@/components/motion";
 
 /** Section edge that hangs like a bridge cable. It pulls tight as you scroll and leans towards the pointer. */
@@ -14,7 +14,7 @@ export function Curve({ from, to }: { from: string; to: string }) {
     state.current.sag = 250 - 190 * p;
     draw();
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!motionOn() || !matchMedia("(hover: hover)").matches) return;
     let target = 720;
     let frame = 0;

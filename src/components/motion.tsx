@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
 /** Motion is on only when the inline script in the layout added `js` (scripts work, reduced motion is off). */
 export const motionOn = () => document.documentElement.classList.contains("js");
@@ -10,7 +10,8 @@ export const motionOn = () => document.documentElement.classList.contains("js");
 export function useScroll(ref: RefObject<Element | null>, draw: (p: number) => void, mode: "through" | "pinned" = "through") {
   const saved = useRef(draw);
   saved.current = draw;
-  useEffect(() => {
+  // A layout effect is cleaned up in the same step that removes the page, so no late scroll event reaches a missing element
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !motionOn()) return;
     let frame = 0;

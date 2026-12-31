@@ -2,40 +2,99 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Logo } from "@/components/logo";
-import { PAGES } from "@/lib";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Logo, Mark } from "@/components/logo";
+import { EMAIL, PAGES } from "@/lib";
 
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const spot = useRef<HTMLSpanElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setOpen(false), [path]);
+  // One highlight for the whole menu: it rests on this page's tab and slides to the tab you point at
+  const moveTo = (link: HTMLElement | null) => {
+    const s = spot.current;
+    if (!s) return;
+    const appearing = s.style.opacity !== "1";
+    s.style.opacity = link ? "1" : "0";
+    if (!link) return;
+    if (appearing) s.style.transitionProperty = "opacity";
+    s.style.width = `${link.offsetWidth}px`;
+    s.style.transform = `translateX(${link.offsetLeft}px)`;
+    if (appearing) {
+      void s.offsetWidth;
+      s.style.transitionProperty = "";
+    }
+  };
+  const rest = () => moveTo(nav.current?.querySelector<HTMLElement>("a.tab[aria-current]") ?? null);
+
+  useLayoutEffect(() => {
+    setOpen(false);
+    rest();
+    addEventListener("resize", rest);
+    document.fonts.ready.then(rest);
+    return () => removeEventListener("resize", rest);
+  }, [path]);
+
+  // While the side menu is open the page behind it stays still and out of reach
   useEffect(() => {
     if (!open) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const root = document.documentElement;
+    const behind = document.querySelectorAll<HTMLElement>("main, body > footer");
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    const wide = matchMedia("(min-width: 1021px)");
+    const widen = () => setOpen(false);
+    root.style.overflow = "hidden";
+    behind.forEach((el) => (el.inert = true));
     addEventListener("keydown", close);
-    return () => removeEventListener("keydown", close);
+    wide.addEventListener("change", widen);
+    return () => {
+      root.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
+      removeEventListener("keydown", close);
+      wide.removeEventListener("change", widen);
+    };
   }, [open]);
 
   return (
     <header className={open ? "site-header open" : "site-header"}>
       <div className="wrap">
-        <Link href="/" className="home">
+        <Link href="/" className="home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <button type="button" className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
+        <button ref={button} type="button" className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>
-        <nav id="nav" aria-label="Main">
+        <nav
+          id="nav"
+          ref={nav}
+          aria-label="Main"
+          onPointerOver={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab") ?? nav.current!.querySelector<HTMLElement>("a.tab[aria-current]"))}
+          onPointerLeave={rest}
+          onFocus={(e) => moveTo((e.target as Element).closest<HTMLElement>("a.tab"))}
+          onBlur={rest}
+          onClick={(e) => (e.target as Element).closest("a") && setOpen(false)}
+        >
+          <span ref={spot} className="spot" aria-hidden="true" />
           {PAGES.map((p) => (
-            <Link key={p.href} href={p.href} aria-current={path === p.href ? "page" : undefined}>
+            <Link key={p.href} href={p.href} className="tab" aria-current={path === p.href ? "page" : undefined}>
               {p.label}
             </Link>
           ))}
           <Link href="/contact" className="button light" aria-current={path === "/contact" ? "page" : undefined}>
             Talk to us
           </Link>
+          <p className="side-foot">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href="tel:+94112199899">+94 11 219 9899</a>
+          </p>
+          <Mark className="side-mark" />
         </nav>
       </div>
     </header>

@@ -1,7 +1,7 @@
 "use client";
 
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { motionOn, useScroll } from "@/components/motion";
 
 type Point = [number, number];
@@ -77,7 +77,7 @@ export function World() {
     "pinned",
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const c = canvas.current!;
     const g = c.getContext("2d")!;
     const moving = motionOn();

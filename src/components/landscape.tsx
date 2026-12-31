@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { motionOn } from "@/components/motion";
 
 const SPAN = 158;
@@ -25,7 +25,7 @@ const rows = (start: string, count: number, gap: number) =>
 export function Landscape() {
   const svg = useRef<SVGSVGElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!motionOn()) return;
     const layers = [...svg.current!.querySelectorAll<SVGGElement>("[data-depth]")];
     let tx = 0;

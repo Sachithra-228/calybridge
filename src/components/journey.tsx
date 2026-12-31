@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useScroll } from "@/components/motion";
 
 const STAGES = [
@@ -198,7 +198,7 @@ export function Journey() {
     },
     "pinned",
   );
-  useEffect(
+  useLayoutEffect(
     () => () => {
       cancelAnimationFrame(frame.current);
       frame.current = 0; // or the next mount would think it is still gliding
