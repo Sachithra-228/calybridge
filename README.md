@@ -48,7 +48,7 @@ Without these settings, `npm run dev` shows the full animation and says that not
 - `src/components/vows.tsx`: the four promises, each with something to try
 - `src/components/name.tsx`, `sand.tsx`: how the name came about, and the sand garden on About
 - `src/components/letter.tsx`, `voice.tsx`: the letter that leaves as a paper plane, and the phone line, at the end of About
-- `src/components/join.tsx`: the Register form and its pass
+- `src/components/join.tsx`: the Register form above its bridge
 - `src/app/api/post/route.ts`: emails letters and registrations to Sandbox. Nothing is stored.
 - `public/brand/`: logo files
 

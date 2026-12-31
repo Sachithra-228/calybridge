@@ -63,6 +63,16 @@ export function Header() {
     };
   }, [open]);
 
+  // Register stands alone: only the logo stays, as the way back
+  if (path === "/register")
+    return (
+      <header className="site-header alone">
+        <div className="wrap">
+          <Link href="/" className="home"><Logo /></Link>
+        </div>
+      </header>
+    );
+
   return (
     <header className={open ? "site-header open" : "site-header"}>
       <div className="wrap">
@@ -88,9 +98,7 @@ export function Header() {
               {p.label}
             </Link>
           ))}
-          <Link href="/register" className="button light" aria-current={path === "/register" ? "page" : undefined}>
-            Register
-          </Link>
+          <Link href="/register" className="button light">Register</Link>
           <p className="side-foot">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href="tel:+94112199899">+94 11 219 9899</a>

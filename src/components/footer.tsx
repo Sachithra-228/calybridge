@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { Word } from "@/components/logo";
 import { useScroll } from "@/components/motion";
 import { EMAIL, PAGES, TALK } from "@/lib";
 
+/** Every page ends with the footer except Register, which stands alone. */
 export function Footer() {
+  return usePathname() === "/register" ? null : <Foot />;
+}
+
+function Foot() {
   const name = useRef<HTMLDivElement>(null);
   // The name fills with light, left to right, as the page reaches its end.
   useScroll(name, () => {
