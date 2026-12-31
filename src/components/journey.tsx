@@ -171,10 +171,10 @@ export function Journey() {
         y += (sy - y) * k;
         zoom += (sz - zoom) * k;
       }
-      const room = narrow ? h - 190 : h;
+      const room = narrow ? h - 270 : h;
       const scale = narrow ? Math.min(room / 510, w / 410) : (room / 545) * zoom;
       const px = w * (narrow ? 0.5 : 0.67);
-      const py = narrow ? 180 + room / 2 : h / 2;
+      const py = narrow ? 260 + room / 2 : h / 2;
       if (narrow && x > 600) x = 985 - (985 - x) * 1.05;
       box.setAttribute("viewBox", `0 0 ${w} ${h}`);
       set("camera", (el) => el.setAttribute("transform", `translate(${(px - x * scale).toFixed(2)} ${(py - (narrow ? 245 : y) * scale).toFixed(2)}) scale(${scale.toFixed(4)})`));

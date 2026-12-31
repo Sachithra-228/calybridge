@@ -9,6 +9,7 @@ import { EMAIL, PAGES } from "@/lib";
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   const spot = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -37,6 +38,31 @@ export function Header() {
     addEventListener("resize", rest);
     document.fonts.ready.then(rest);
     return () => removeEventListener("resize", rest);
+  }, [path]);
+
+  // The bar leaves while you read down the page and returns as soon as you scroll back up
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    let turn = scrollY; // where the current direction began
+    let down = false;
+    const show = () => el.classList.remove("away");
+    const move = () => {
+      const y = Math.min(Math.max(0, scrollY), document.documentElement.scrollHeight - innerHeight);
+      if (down ? y > turn : y < turn) turn = y;
+      else if (Math.abs(y - turn) > 8) {
+        down = !down;
+        turn = y;
+      }
+      el.classList.toggle("away", down && y > 80 && !el.classList.contains("open"));
+    };
+    addEventListener("scroll", move, { passive: true });
+    el.addEventListener("focusin", show);
+    return () => {
+      show();
+      removeEventListener("scroll", move);
+      el.removeEventListener("focusin", show);
+    };
   }, [path]);
 
   // While the side menu is open the page behind it stays still and out of reach
@@ -75,7 +101,7 @@ export function Header() {
     );
 
   return (
-    <header className={open ? "site-header open" : "site-header"}>
+    <header ref={bar} className={open ? "site-header open" : "site-header"}>
       <div className="wrap">
         <Link href="/" className="home" onClick={() => setOpen(false)}>
           <Logo />

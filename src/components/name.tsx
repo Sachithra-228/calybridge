@@ -42,7 +42,7 @@ export function Name() {
     oldEnd.parentElement!.style.width = `${(oldEnd.offsetWidth + (newEnd.offsetWidth - oldEnd.offsetWidth) * turn).toFixed(1)}px`;
 
     const lift = smooth(clamp((t - 1.75) / 0.4));
-    word.current.style.transform = `translateY(${(lift * -innerHeight * 0.21).toFixed(1)}px) scale(${(1 - lift * (innerWidth < 861 ? 0.15 : 0.55)).toFixed(3)})`;
+    word.current.style.transform = `translateY(${(lift * -innerHeight * 0.17).toFixed(1)}px) scale(${(1 - lift * (innerWidth < 861 ? 0.15 : 0.55)).toFixed(3)})`;
     mark.current.querySelectorAll<SVGPathElement>("path").forEach((a, i) => {
       const k = smooth(clamp((t - 1.95 - i * 0.2) / 0.3));
       a.style.strokeDashoffset = String(1 - k);

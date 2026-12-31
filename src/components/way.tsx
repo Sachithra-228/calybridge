@@ -79,8 +79,10 @@ export function Way() {
     setNarrow(slim);
     const { width: wide, height: tall } = shape(slim);
     const cx = w / 2;
-    const horizon = h * (slim ? 0.52 : 0.5);
-    const f = h * (slim ? 0.78 : 0.92);
+    // The scene is composed below the bar; the sky fills the 80px behind it
+    const free = h - 80;
+    const horizon = 80 + free * (slim ? 0.52 : 0.5);
+    const f = free * (slim ? 0.78 : 0.92);
     box.setAttribute("viewBox", `0 0 ${w} ${h}`);
     const X = (x: number, d: number) => cx + (x * f) / d;
     const Y = (up: number, d: number) => horizon + ((EYE - up) * f) / d;
