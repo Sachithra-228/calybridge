@@ -1,14 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useScroll } from "@/components/motion";
 
 const STAGES = [
-  { tab: "Upload", title: "Share your CV.", text: "As it is. It does not need to be polished." },
-  { tab: "Read", title: "We read what you have done.", text: "The people you led, the things you taught, the work you kept moving." },
-  { tab: "Match", title: "We look for a place that needs it.", text: "Every match comes with its reasons, so you can see why." },
-  { tab: "Your yes", title: "You hear first.", text: "Nothing goes to a company until you say yes." },
-  { tab: "Placed", title: "Then the company hears.", text: "They find the person they were missing. You find your place." },
+  { title: "Share your CV.", text: "As it is. It does not need to be polished." },
+  { title: "We read what you have done.", text: "The people you led, the things you taught, the work you kept moving." },
+  { title: "We look for a place that needs it.", text: "Every match comes with its reasons, so you can see why." },
+  { title: "You hear first.", text: "Nothing goes to a company until you say yes." },
+  { title: "Then the company hears.", text: "They find the person they were missing. You find your place." },
 ];
 const LINES = [
   { y: 236, cv: "Led a team of 12", need: "Leads a team" },
@@ -34,51 +34,68 @@ function Portrait({ x, y, back, body }: { x: number; y: number; back: string; bo
   );
 }
 
+// Where the camera looks: from this moment, travel for this long, to this point, this close
+const SHOTS = [
+  [1.02, 0.45, 190, 288, 1.26],
+  [1.9, 0.6, 600, 245, 0.94],
+  [3, 0.42, 580, 245, 1.14],
+  [4, 0.45, 850, 245, 1],
+  [4.62, 0.38, 985, 245, 1.06],
+];
+
 /** Pinned story: a CV is shared, read and matched, the person agrees, and the empty place in a team is filled. */
 export function Journey() {
   const section = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
+  const target = useRef(0);
+  const at = useRef(-1);
+  const frame = useRef(0);
   const [now, setNow] = useState(0);
 
-  useScroll(
-    section,
-    (raw) => {
-      const t = clamp((raw - 0.02) / 0.9) * 5;
+  const draw = (t: number) => {
       const seg = (from: number, length: number) => smooth(clamp((t - from) / length));
-      const box = svg.current!;
-      const set = (name: string, draw: (el: SVGElement, i: number) => void) =>
-        box.querySelectorAll<SVGElement>(`[data-part="${name}"]`).forEach(draw);
+      const box = svg.current;
+      if (!box) return;
+      const set = (name: string, apply: (el: SVGElement, i: number) => void) =>
+        box.querySelectorAll<SVGElement>(`[data-part="${name}"]`).forEach(apply);
       const fade = (name: string, v: number) => set(name, (el) => { el.style.opacity = String(v); });
 
       const drop = seg(0, 0.65);
       set("cv", (el) => {
-        el.style.opacity = String(clamp(drop * 1.6));
+        el.style.opacity = String(clamp(drop * 1.6) * (1 - seg(2.95, 0.35)));
         el.setAttribute("transform", `translate(${((drop - 1) * 300).toFixed(1)} 0) rotate(${((1 - drop) * -6).toFixed(2)} 190 240)`);
       });
       fade("slot", 1 - seg(0.45, 0.2));
+      fade("hint", 1 - clamp(drop * 6));
       set("bar", (el) => el.setAttribute("width", String(280 * seg(0.45, 0.45))));
       fade("uploading", t < 0.92 ? 1 : 0);
       fade("uploaded", t < 0.92 ? 0 : 1);
 
       set("mark", (el, i) => el.setAttribute("width", String(308 * seg(1.05 + i * 0.24, 0.3))));
+      const scan = clamp((t - 1) / 0.86);
+      set("scan", (el) => {
+        el.style.opacity = String(Math.min(1, scan * 8, (1 - scan) * 8));
+        el.setAttribute("transform", `translate(0 ${(150 + scan * 240).toFixed(1)})`);
+      });
       const leave = 1 - seg(3, 0.25);
       set("thread-a", (el, i) => { el.style.strokeDashoffset = String(1 - seg(1.95 + i * 0.13, 0.35)); });
       set("thread-b", (el, i) => { el.style.strokeDashoffset = String(1 - seg(2.35 + i * 0.13, 0.35)); });
       set("need", (el, i) => {
-        const v = seg(2.1 + i * 0.13, 0.3);
-        el.style.opacity = String(v);
-        el.setAttribute("transform", `translate(${((v - 1) * 40).toFixed(1)} 0)`);
+        const v = seg(1.95 + i * 0.13, 0.45);
+        el.style.opacity = String(clamp(v * 5));
+        el.setAttribute("transform", `translate(${(-420 * (1 - v)).toFixed(1)} ${((LINES[i].y - 26 - PILL[i]) * (1 - v) - Math.sin(Math.PI * v) * 26).toFixed(1)})`);
       });
       fade("match", leave);
       box.classList.toggle("found", t > 2.75);
 
       const card = seg(3.1, 0.35);
       set("card", (el) => {
-        el.style.opacity = String(card);
+        el.style.opacity = String(card * (1 - seg(4.5, 0.25)));
         el.setAttribute("transform", `translate(0 ${((1 - card) * 46).toFixed(1)})`);
       });
-      box.classList.toggle("agreed", t > 3.7);
+      box.classList.toggle("agreed", t > 3.66);
+      const press = 1 - 0.07 * Math.sin(Math.PI * clamp((t - 3.55) / 0.22));
+      set("button", (el) => el.setAttribute("transform", `translate(${580 * (1 - press)} ${349 * (1 - press)}) scale(${press})`));
 
       const notice = seg(4.02, 0.3);
       set("notice", (el) => {
@@ -93,33 +110,65 @@ export function Journey() {
         el.setAttribute("transform", `translate(${(FROM_CARD.x * (1 - cross)).toFixed(1)} ${(FROM_CARD.y * (1 - cross) + lift + (1 - card) * 46).toFixed(1)})`);
       });
       box.classList.toggle("placed", t > 4.78);
+      set("ring", (el, i) => {
+        const v = clamp((t - 4.74 - i * 0.06) / 0.2);
+        const grow = 1 + v * 0.7;
+        el.style.opacity = String(v && 1 - v);
+        el.setAttribute("transform", `translate(${(GAP.x + 46) * (1 - grow)} ${(GAP.y + 54) * (1 - grow)}) scale(${grow})`);
+      });
 
-      // Narrow screens follow the action from left to right instead of shrinking the scene.
-      if (innerWidth <= 960) {
-        const width = Math.min(1200, (490 * box.clientWidth) / Math.max(1, box.clientHeight));
-        const focus = 190 + 390 * seg(1.95, 0.6) + 405 * seg(4.05, 0.6);
-        box.setAttribute("viewBox", `${clamp(focus - width / 2, 0, 1200 - width).toFixed(1)} 0 ${width.toFixed(1)} 490`);
-      } else box.setAttribute("viewBox", "0 0 1200 490");
+      // The camera: the caption keeps the left side, or the top on narrow screens
+      const w = box.clientWidth;
+      const h = box.clientHeight;
+      const narrow = w <= 960;
+      let [x, y, zoom] = [190, 245, 1];
+      for (const [from, length, sx, sy, sz] of SHOTS) {
+        const k = seg(from, length);
+        x += (sx - x) * k;
+        y += (sy - y) * k;
+        zoom += (sz - zoom) * k;
+      }
+      const room = narrow ? h - 190 : h;
+      const scale = narrow ? Math.min(room / 510, w / 410) : (room / 545) * zoom;
+      const px = w * (narrow ? 0.5 : 0.67);
+      const py = narrow ? 180 + room / 2 : h / 2;
+      if (narrow && x > 600) x = 985 - (985 - x) * 1.05;
+      box.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      set("camera", (el) => el.setAttribute("transform", `translate(${(px - x * scale).toFixed(2)} ${(py - (narrow ? 245 : y) * scale).toFixed(2)}) scale(${scale.toFixed(4)})`));
 
-      rail.current?.style.setProperty("--done", String(t / 5));
       setNow(clamp(Math.floor(t + 0.06), 0, 4));
+  };
+
+  useScroll(
+    section,
+    (raw) => {
+      target.current = clamp((raw - 0.02) / 0.93) * 5;
+      if (at.current < 0) draw((at.current = target.current));
+      // Ease towards the scroll position so wheel steps feel like one movement
+      const glide = () => {
+        const gap = target.current - at.current;
+        at.current = Math.abs(gap) < 0.001 ? target.current : at.current + gap * 0.14;
+        draw(at.current);
+        frame.current = at.current === target.current ? 0 : requestAnimationFrame(glide);
+      };
+      frame.current ||= requestAnimationFrame(glide);
     },
     "pinned",
   );
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  const go = (i: number) => {
-    const el = section.current!;
-    const top = el.getBoundingClientRect().top + scrollY - 80;
-    scrollTo({ top: top + (el.offsetHeight - innerHeight + 80) * (0.02 + 0.9 * ((i + 0.93) / 5)), behavior: "smooth" });
+  const drift = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    svg.current!.style.setProperty("--dx", `${((e.clientX / innerWidth - 0.5) * -26).toFixed(1)}px`);
+    svg.current!.style.setProperty("--dy", `${((e.clientY / innerHeight - 0.5) * -18).toFixed(1)}px`);
   };
 
   return (
-    <section className="journey" ref={section} aria-label="From your CV to a new place">
+    <section className="journey" data-step={now} ref={section} onPointerMove={drift} aria-label="From your CV to a new place">
       <div className="journey-stage">
-        <div className="wrap">
           <ol>
             {STAGES.map((s, i) => (
-              <li key={s.tab} className={i === now ? "now" : undefined}>
+              <li key={s.title} className={i === now ? "now" : undefined}>
                 <h2>{s.title}</h2>
                 <p>{s.text}</p>
               </li>
@@ -127,10 +176,17 @@ export function Journey() {
           </ol>
           <div className="journey-scene">
             <svg ref={svg} className="found agreed placed" viewBox="0 0 1200 490" role="img" aria-label="An invented example. A customer service lead is matched with an open place in a bank’s client services team, says yes, and joins the team.">
+              <defs>
+                <linearGradient id="scan" x2="0" y2="1">
+                  <stop offset="0" stopColor="#3368a0" stopOpacity="0" />
+                  <stop offset="1" stopColor="#3368a0" stopOpacity="0.2" />
+                </linearGradient>
+              </defs>
+              <g data-part="camera">
               {/* The person's side */}
               <g data-part="slot" opacity="0">
                 <rect x="20" y="24" width="340" height="442" rx="8" className="slot" />
-                <text x="190" y="250" textAnchor="middle" className="small">Your CV goes here</text>
+                <text data-part="hint" x="190" y="250" textAnchor="middle" className="small">Your CV goes here</text>
               </g>
               <g data-part="cv">
                 <rect x="20" y="24" width="340" height="442" rx="8" className="paper" />
@@ -145,6 +201,10 @@ export function Journey() {
                     <text x="48" y={l.y}>{l.cv}</text>
                   </g>
                 ))}
+                <g data-part="scan" opacity="0">
+                  <rect x="20" y="-64" width="340" height="64" fill="url(#scan)" />
+                  <rect x="20" y="-2" width="340" height="3" fill="#3368a0" />
+                </g>
                 <rect x="48" y="394" width="280" height="6" rx="3" className="ghost" />
                 <rect data-part="bar" x="48" y="394" width="280" height="6" rx="3" fill="#3368a0" />
                 <text data-part="uploading" x="48" y="432" className="small" opacity="0">Uploading</text>
@@ -184,8 +244,10 @@ export function Journey() {
                 <path d={arch(534, 116)} className="left-behind" />
                 <text x="580" y="262" textAnchor="middle" className="name">Client services supervisor</text>
                 <text x="580" y="290" textAnchor="middle">A bank in Colombo</text>
+                <g data-part="button">
                 <rect x="462" y="322" width="236" height="54" rx="27" className="yes" />
                 <text x="580" y="355" textAnchor="middle" className="yes-text strong">Yes, introduce me</text>
+                </g>
                 <text x="580" y="408" textAnchor="middle" className="small">Your choice, always</text>
               </g>
 
@@ -202,14 +264,10 @@ export function Journey() {
                 </g>
               </g>
               <g data-part="person"><Portrait x={GAP.x} y={GAP.y} back="#f2efe7" body="#1f2a35" /></g>
+              {[0, 1].map((i) => <path key={i} data-part="ring" d={arch(GAP.x, GAP.y)} className="ring" opacity="0" />)}
+              </g>
             </svg>
           </div>
-          <div className="journey-rail" ref={rail}>
-            {STAGES.map((s, i) => (
-              <button key={s.tab} type="button" aria-current={i === now ? "step" : undefined} onClick={() => go(i)}>{s.tab}</button>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

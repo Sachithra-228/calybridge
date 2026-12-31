@@ -32,7 +32,9 @@ Open http://localhost:3000.
 - `src/components/journey.tsx`: the scroll story from a CV to a filled place, with an invented person
 - `src/components/crossing.tsx`: the bridge that builds as you scroll
 - `src/components/world.tsx`, `public/world.json`: the globe that becomes the logo. Map shapes come from Natural Earth (public domain).
-- `src/components/divider.tsx`: curved and arched section edges
+- `src/components/divider.tsx`: curved section edges
+- `src/components/choices.tsx`: the three opening panels
+- `src/components/closing.tsx`, `footer.tsx`: the arch that opens into the footer
 - `src/components/motion.tsx`: scroll helpers. Motion turns off for visitors who ask for reduced motion.
 - `src/components/directions.tsx`: the Direct, Transfer and Bridge example (an invented person)
 - `public/brand/`: logo files

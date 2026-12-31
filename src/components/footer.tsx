@@ -1,26 +1,39 @@
+"use client";
+
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { useRef } from "react";
+import { Word } from "@/components/logo";
+import { useScroll } from "@/components/motion";
 import { EMAIL, PAGES } from "@/lib";
 
 export function Footer() {
+  const name = useRef<HTMLDivElement>(null);
+  // The name fills with light, left to right, as the page reaches its end.
+  useScroll(name, () => {
+    const el = name.current!;
+    const r = el.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height));
+    el.style.setProperty("--fill", `${(100 - k * 100).toFixed(1)}%`);
+  });
   return (
     <footer>
       <div className="wrap">
-        <div>
-          <Link href="/" className="home"><Logo /></Link>
-          <p>Calybridge is in development at Sandbox. This site describes what we are building.</p>
-        </div>
         <nav aria-label="Footer">
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href}>{p.label}</Link>
           ))}
           <Link href="/contact">Contact</Link>
         </nav>
-        <p>
+        <address>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <br />
+          <a href="tel:+94112199899">+94 11 219 9899</a>
           <a href="https://sandbox.lk">sandbox.lk</a>
-        </p>
+        </address>
+        <p>Calybridge is in development at Sandbox. This site describes what we are building.</p>
+      </div>
+      <div className="footer-name" ref={name} aria-hidden="true">
+        <Word />
+        <Word className="lit" />
       </div>
     </footer>
   );

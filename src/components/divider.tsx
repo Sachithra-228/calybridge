@@ -41,32 +41,3 @@ export function Curve({ from, to }: { from: string; to: string }) {
     </svg>
   );
 }
-
-const SPANS = 9;
-/** Section edge made of a viaduct whose arches open one after another as you scroll. */
-export function Viaduct({ from, to }: { from: string; to: string }) {
-  const svg = useRef<SVGSVGElement>(null);
-  const holes = useRef<(SVGPathElement | null)[]>([]);
-  const w = 1440 / SPANS;
-  const hole = (i: number, open: number) => {
-    const x0 = i * w + 13;
-    const x1 = (i + 1) * w - 13;
-    const r = (x1 - x0) / 2;
-    const top = 150 - open * 122;
-    return `M${x0} 152V${top + r * open}A${r} ${r * open} 0 0 1 ${x1} ${top + r * open}V152Z`;
-  };
-  useScroll(svg, (p) => {
-    holes.current.forEach((el, i) => {
-      const t = Math.min(1, Math.max(0, (p - 0.06 - i * 0.035) / 0.22));
-      el?.setAttribute("d", hole(i, 0.3 + 0.7 * (1 - (1 - t) ** 3)));
-    });
-  });
-  return (
-    <svg ref={svg} className="divider viaduct" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" style={{ background: from }} aria-hidden="true">
-      <rect y="8" width="1440" height="143" fill={to} />
-      {Array.from({ length: SPANS }, (_, i) => (
-        <path key={i} ref={(el) => void (holes.current[i] = el)} d={hole(i, 1)} fill={from} />
-      ))}
-    </svg>
-  );
-}
